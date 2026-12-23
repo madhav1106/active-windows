@@ -28,7 +28,7 @@ export declare const TabStatus: {
   readonly Unsupported: 'unsupported';
 };
 
-export declare class WindowScopeClient extends EventEmitter {
+export declare class ActiveWindowsClient extends EventEmitter {
   constructor();
 
   /**
@@ -54,11 +54,11 @@ export declare class WindowScopeClient extends EventEmitter {
 }
 
 /**
- * @deprecated Use {@link WindowScopeClient} instead.
- * WindowScopeProvider is a legacy API retained for backwards compatibility
+ * @deprecated Use {@link ActiveWindowsClient} instead.
+ * ActiveWindowsProvider is a legacy API retained for backwards compatibility
  * and may be removed in a future major version.
  */
-export declare class WindowScopeProvider {
+export declare class ActiveWindowsProvider {
   constructor();
   getOpenWindows(): WindowInfo[];
 }
