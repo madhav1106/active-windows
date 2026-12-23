@@ -1,0 +1,47 @@
+{
+  "name": "active-windows",
+  "version": "1.0.0",
+  "description": "Cross-platform window & browser tab enumeration SDK for Electron and Node.js",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "bin": {
+    "windowscope-diagnose": "diagnose.js"
+  },
+  "scripts": {
+    "build": "cargo build --release && node scripts/copy-binary.js",
+    "build:mac-arm64": "cargo build --release --target aarch64-apple-darwin && node scripts/copy-binary.js --target aarch64-apple-darwin",
+    "build:mac-x64": "cargo build --release --target x86_64-apple-darwin && node scripts/copy-binary.js --target x86_64-apple-darwin",
+    "build:win": "cargo build --release --target x86_64-pc-windows-msvc && node scripts/copy-binary.js --target x86_64-pc-windows-msvc",
+    "build:win32": "cargo build --release --target i686-pc-windows-msvc && node scripts/copy-binary.js --target i686-pc-windows-msvc",
+    "build:linux-x64": "cargo zigbuild --release --target x86_64-unknown-linux-gnu.2.28 && node scripts/copy-binary.js --target x86_64-unknown-linux-gnu",
+    "build:linux-arm64": "cargo zigbuild --release --target aarch64-unknown-linux-gnu.2.28 && node scripts/copy-binary.js --target aarch64-unknown-linux-gnu",
+    "test": "node --test test/smoke.test.js",
+    "watch": "node test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "diagnose.js",
+    "binaries/",
+    "gnome-extension/"
+  ],
+  "keywords": [
+    "electron",
+    "windows",
+    "browser",
+    "url",
+    "native",
+    "active-windows"
+  ],
+  "license": "MIT",
+  "author": "Madhav Machchhar <machchharmadhav@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/madhav1106/active-windows.git"
+  },
+  "homepage": "https://github.com/madhav1106/active-windows#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

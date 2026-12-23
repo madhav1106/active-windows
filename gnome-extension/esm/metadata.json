@@ -1,0 +1,8 @@
+{
+  "uuid": "windowscope@legion.is",
+  "name": "WindowScope",
+  "description": "Lets the WindowScope SDK see the focused window on Wayland, where GNOME hides it from other apps.",
+  "version": 1,
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "url": "https://github.com/legion-is/windowscope-sdk"
+}
